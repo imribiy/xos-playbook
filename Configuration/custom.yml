@@ -251,9 +251,6 @@ actions:
   - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Windows Defender\Reporting', value: 'DisableGenericRePorts', type: REG_DWORD, data: '1', option: 'enable-defender'}
   - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Windows Defender\Signature Updates', value: 'DisableScheduledSignatureUpdateOnBattery', type: REG_DWORD, data: '1', option: 'enable-defender'}
   - !run: {exeDir: true, exe: 'XSudo.exe', args: '--TrustedInstaller --NoLogo reg.exe add "HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet" /v SubmitSamplesConsent /t REG_DWORD /d 0 /f', wait: true, errorAction: Ignore, option: 'enable-defender'}
-  - !run: {exeDir: true, exe: 'XSudo.exe', args: '--TrustedInstaller --NoLogo reg.exe add "HKLM\SOFTWARE\Microsoft\Windows Defender\Spynet" /v SpyNetReporting /t REG_DWORD /d 0 /f', wait: true, errorAction: Ignore, option: 'enable-defender'}
-  - !run: {exeDir: true, exe: 'XSudo.exe', args: '--TrustedInstaller --NoLogo reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DefenderApiLogger" /v Start /t REG_DWORD /d 0 /f', wait: true, errorAction: Ignore, option: 'enable-defender'}
-  - !run: {exeDir: true, exe: 'XSudo.exe', args: '--TrustedInstaller --NoLogo reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\WMI\Autologger\DefenderAuditLogger" /v Start /t REG_DWORD /d 0 /f', wait: true, errorAction: Ignore, option: 'enable-defender'}
   - !powerShell:
       wait: true
       runas: trustedInstaller
@@ -772,10 +769,10 @@ actions:
           if ($null -ne $svc[1]) {
             if (-not (Test-Path $backup)) { New-Item -Path $backup -Force | Out-Null };
             New-ItemProperty -Path $backup -Name $svc[0] -PropertyType DWord -Value $svc[1] -Force -ErrorAction SilentlyContinue | Out-Null;
-            if ((Get-ItemProperty -Path $backup -Name $svc[0] -ErrorAction SilentlyContinue).($svc[0]) -ne $svc[1]) { Write-Output ('Hyper-V: the restore value for ' + $svc[0] + ' could not be recorded') }
+            if ((Get-ItemProperty -Path $backup -Name $svc[0] -ErrorAction SilentlyContinue).($svc[0]) -ne $svc[1]) { Write-Output ('Hyper-V: FAILED: the restore value for ' + $svc[0] + ' could not be recorded') }
           };
           New-ItemProperty -LiteralPath $path -Name 'Start' -PropertyType DWord -Value 4 -Force -ErrorAction SilentlyContinue | Out-Null;
-          if ((Get-ItemProperty -LiteralPath $path -Name 'Start' -ErrorAction SilentlyContinue).Start -ne 4) { Write-Output ('Hyper-V: Start 4 could not be set on ' + $svc[0]) }
+          if ((Get-ItemProperty -LiteralPath $path -Name 'Start' -ErrorAction SilentlyContinue).Start -ne 4) { Write-Output ('Hyper-V: FAILED: Start 4 could not be set on ' + $svc[0]) }
         }
   - !service: {name: 'dam', operation: change, startup: 4}
   - !service: {name: 'GpuEnergyDrv', operation: change, startup: 4}
@@ -849,7 +846,7 @@ actions:
   - !run: {exe: 'bcdedit.exe', args: '/set bootmenupolicy legacy',    wait: true, showOutput: false, showError: false}
   - !run: {exe: 'bcdedit.exe', args: '/timeout 10',                   wait: true, showOutput: false, showError: false}
   - !cmd: {command: 'label %SystemDrive% XOS', wait: true, runas: trustedInstaller}
-  - !run: {exe: 'bcdedit.exe', args: '/set {current} description "XOS-Playbook-V0.818"', wait: true, showOutput: false, showError: false}
+  - !run: {exe: 'bcdedit.exe', args: '/set {current} description "XOS-Playbook-V0.820"', wait: true, showOutput: false, showError: false}
 
   - !writeStatus: {status: 'Disabling DMA Remapping'}
   - !powerShell:

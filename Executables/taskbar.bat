@@ -9,7 +9,6 @@ if exist "%TaskbarPath%\Outlook (new).lnk" del /F /Q "%TaskbarPath%\Outlook (new
 REG DELETE "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband" /v Favorites /f >nul 2>&1
 REG DELETE "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband" /v FavoritesResolve /f >nul 2>&1
 REG DELETE "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband" /v FavoritesChanges /f >nul 2>&1
-REG ADD "HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot" /v TurnOffWindowsCopilot /t REG_DWORD /d 1 /f >nul 2>&1
 start explorer.exe
 
 start /b "" cmd /c del "%~f0"&exit /b
